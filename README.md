@@ -1,6 +1,6 @@
 # Content Moderation Service (LoRA + vLLM Gateway)
 
-Local end-to-end moderation service classifying user comments against two rules (`advertising` and `legal`). A LoRA adapter fine-tuned on `Qwen/Qwen3-0.6B` is served by `vLLM`, fronted by a Dockerized HTTP gateway with threshold policy and fail-closed error handling.
+Local end-to-end moderation service built on the [Jigsaw – Agile Community Rules Classification](https://www.kaggle.com/competitions/jigsaw-agile-community-rules) task (`advertising` and `legal` rules). A LoRA adapter fine-tuned on `Qwen/Qwen3-0.6B` is served by `vLLM`, fronted by a Dockerized HTTP gateway with threshold policy and fail-closed error handling.
 
 ```text
 client -> gateway (Docker, 127.0.0.1:PORT) -> vLLM (172.17.0.1:8001) -> Qwen3-0.6B + LoRA
@@ -28,7 +28,7 @@ client -> gateway (Docker, 127.0.0.1:PORT) -> vLLM (172.17.0.1:8001) -> Qwen3-0.
 | `Qwen3-0.6B` | `advertising` only | `816` | `1e-4` | `560s` | `0.7063` | `0.9097` | `0.5029` |
 | `Qwen3-0.6B` | `legal` only | `811` | `1e-4` | `559s` | `0.6079` | `0.5158` | `0.6999` |
 
-*Takeaway:* Joint multi-task training substantially outperformed single-rule training for both model sizes. `Qwen3-0.6B` beat `1.7B` here, though note the learning rates differed (`2e-4` vs `1e-4`), so that comparison is not strictly controlled.
+*Takeaway:* Joint multi-task training substantially outperformed single-rule training for both model sizes. `Qwen3-0.6B` beat `1.7B` here, though the learning rates differed (`2e-4` vs `1e-4`), so that comparison is not strictly controlled.
 
 ## Serving, Policy & Reliability
 
